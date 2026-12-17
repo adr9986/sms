@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Opening Messages</title>
+  <style>body{font-family:-apple-system,system-ui,sans-serif;text-align:center;padding:48px 24px;background:#6B2AA0;color:#fff}a{display:inline-block;margin-top:24px;padding:14px 28px;border-radius:999px;background:#fff;color:#6B2AA0;font-weight:600;text-decoration:none}</style>
+</head>
+  <body>
+  <p id="m">Opening Messages...</p>
+  <a id="go" href="#">Open Messages</a>
+  <script>
+  var n = location.hash.slice(1);
+var msg = "Hi, this is Horizon Health. Just a reminder that your group session has started.";
+var go = document.getElementById("go");
+if (/^1[0-9]{10}$/.test(n)) {
+var url = "sms:+" + n + "&body=" + encodeURIComponent(msg);
+go.href = url;
+history.replaceState(null, "", location.pathname);
+location.href = url;
+} else {
+document.getElementById("m").textContent = "No number.";
+go.style.display = "none";
+}
+</script>
+  </body>
+  </html>
+  
